@@ -361,3 +361,11 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Tekst zadatka (ne ide u predaju)
+Zadatak.pdf
+
+# Claude (AI asistent) - lokalna podesavanja i beleske
+.claude/
+CLAUDE.md
+CLAUDE.local.md

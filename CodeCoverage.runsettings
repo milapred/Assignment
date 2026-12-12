@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Podesavanja za Microsoft Code Coverage (ugradjen u Visual Studio i vstest.console).
+  Meri se samo aplikacija (Assignment.exe), ne test projekti.
+  Iskljucen je generisani kod i kod koji se ne moze izvrsiti u test procesu:
+  XAML code-behind (Views), App i Bootstrapper. Te delove proveravaju UI testovi,
+  koji aplikaciju pokrecu kao zaseban proces.
+-->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="Code Coverage">
+        <Configuration>
+          <Format>Cobertura</Format>
+          <CodeCoverage>
+            <ModulePaths>
+              <Include>
+                <ModulePath>.*\\Assignment\.exe$</ModulePath>
+              </Include>
+            </ModulePaths>
+            <Attributes>
+              <Exclude>
+                <Attribute>^System\.Diagnostics\.CodeAnalysis\.ExcludeFromCodeCoverageAttribute$</Attribute>
+                <Attribute>^System\.CodeDom\.Compiler\.GeneratedCodeAttribute$</Attribute>
+                <Attribute>^System\.Diagnostics\.DebuggerNonUserCodeAttribute$</Attribute>
+              </Exclude>
+            </Attributes>
+            <Sources>
+              <Exclude>
+                <Source>.*\\obj\\.*</Source>
+                <Source>.*\\Properties\\.*</Source>
+                <Source>.*\\Views\\.*</Source>
+                <Source>.*\\App\.xaml\.cs$</Source>
+                <Source>.*\\Bootstrapper\.cs$</Source>
+              </Exclude>
+            </Sources>
+          </CodeCoverage>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
